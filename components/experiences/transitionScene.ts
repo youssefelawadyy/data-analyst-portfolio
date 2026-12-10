@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, LineBasicMaterial, LineSegments, OrthographicCamera, Points, Scene, ShaderMaterial } from "three";
+import { BufferAttribute, BufferGeometry, Color, LineBasicMaterial, LineSegments, OrthographicCamera, Points, Scene, ShaderMaterial } from "three";
 import type { Experience } from "./renderer";
 
 type Variant = "connections" | "purpose";
@@ -51,7 +51,7 @@ export function createTransitionScene(variant: Variant, compact: boolean): Exper
   const pointsMaterial = new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { ratio: { value: 1 }, clarity: { value: 0 } },
+    uniforms: { ratio: { value: 1 }, clarity: { value: 0 }, ink: { value: new Color() }, teal: { value: new Color() }, gold: { value: new Color() } },
     vertexShader: `
       uniform float ratio;
       attribute float weight;
@@ -63,19 +63,19 @@ export function createTransitionScene(variant: Variant, compact: boolean): Exper
       }`,
     fragmentShader: `
       uniform float clarity;
+      uniform vec3 ink;
+      uniform vec3 teal;
+      uniform vec3 gold;
       varying float emphasis;
       void main() {
         float edge = 1. - smoothstep(.30, .5, length(gl_PointCoord - .5));
-        vec3 ink = vec3(.09);
-        vec3 teal = vec3(.051, .58, .533);
-        vec3 gold = vec3(.65, .56, .22);
         vec3 color = mix(ink, teal, min(.92, .25 + clarity * .67));
         color = mix(color, gold, smoothstep(.72, 1., emphasis) * .82);
         gl_FragColor = vec4(color, edge * (.36 + .43 * emphasis));
       }`,
   });
 
-  const lineMaterial = new LineBasicMaterial({ color: "#0d9488", transparent: true, opacity: 0, depthWrite: false });
+  const lineMaterial = new LineBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
   const lines = new LineSegments(lineGeometry, lineMaterial);
   const points = new Points(pointsGeometry, pointsMaterial);
   points.frustumCulled = lines.frustumCulled = false;
@@ -88,6 +88,12 @@ export function createTransitionScene(variant: Variant, compact: boolean): Exper
 
   return {
     scene, camera,
+    setPalette({ ink, teal, transitionGold, line }) {
+      pointsMaterial.uniforms.ink.value.copy(ink);
+      pointsMaterial.uniforms.teal.value.copy(teal);
+      pointsMaterial.uniforms.gold.value.copy(transitionGold);
+      lineMaterial.color.copy(line);
+    },
     update(_time, _x, _y, ratio, progress, delta) {
       current ??= progress;
       current += (progress - current) * (1 - Math.exp(-delta * 14));

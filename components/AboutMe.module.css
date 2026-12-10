@@ -8,7 +8,7 @@
 .narrative p { margin: 0 0 1rem; color: var(--color-muted); }
 .narrative p:last-child { margin-bottom: 0; }
 .narrative p:first-child { color: var(--color-text); font: 650 clamp(1.45rem, 2.8vw, 2.5rem)/1.12 var(--font-display); letter-spacing: -.045em; }
-.feature { padding: clamp(1.2rem, 3.35vw, 3.25rem); background: color-mix(in srgb, var(--color-highlight) 43%, var(--color-background)); border-top: 2px solid var(--color-text); }
+.feature { padding: clamp(1.2rem, 3.35vw, 3.25rem); background: color-mix(in srgb, var(--color-highlight) var(--highlight-wash), var(--color-background)); border-top: 2px solid var(--color-text); }
 .feature blockquote { margin: 0; max-width: 19ch; font: 650 clamp(1.9rem, 3.9vw, 3.8rem)/1.02 var(--font-display); letter-spacing: -.06em; text-wrap: balance; }
 .feature ul { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; list-style: none; margin: 1.4rem 0 0; padding: .85rem 0 0; border-top: 1px solid var(--color-rule); font-size: .81rem; font-weight: 650; }
 @media (max-width: 730px) { .layout { grid-template-columns: minmax(0, 1fr); } }

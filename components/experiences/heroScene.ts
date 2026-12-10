@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, OrthographicCamera, Points, Scene, ShaderMaterial, Vector2 } from "three";
+import { BufferAttribute, BufferGeometry, Color, OrthographicCamera, Points, Scene, ShaderMaterial, Vector2 } from "three";
 import type { Experience } from "./renderer";
 
 export function createHeroScene(compact: boolean): Experience {
@@ -28,6 +28,8 @@ export function createHeroScene(compact: boolean): Experience {
   geometry.setAttribute("variation", new BufferAttribute(variation, 1));
   geometry.setAttribute("groupId", new BufferAttribute(group, 1));
   const uniforms = {
+    teal: { value: new Color() },
+    gold: { value: new Color() },
     time: { value: 0 },
     ratio: { value: 1 },
     pointer: { value: new Vector2(-10, -10) },
@@ -56,11 +58,11 @@ export function createHeroScene(compact: boolean): Experience {
         gl_PointSize = (2. + seed * 3.5) * ratio;
       }`,
     fragmentShader: `
+      uniform vec3 teal;
+      uniform vec3 gold;
       varying float seed;
       void main() {
         float edge = 1. - smoothstep(.28, .5, length(gl_PointCoord - .5));
-        vec3 teal = vec3(.051, .58, .533);
-        vec3 gold = vec3(.68, .56, .21);
         gl_FragColor = vec4(mix(teal, gold, step(.74, seed)), edge * (.25 + seed * .32));
       }`,
   });
@@ -75,6 +77,10 @@ export function createHeroScene(compact: boolean): Experience {
   return {
     scene,
     camera,
+    setPalette({ teal, heroGold }) {
+      uniforms.teal.value.copy(teal);
+      uniforms.gold.value.copy(heroGold);
+    },
     update(seconds, x, y, ratio) {
       uniforms.time.value = seconds;
       uniforms.ratio.value = ratio;

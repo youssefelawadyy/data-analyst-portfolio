@@ -12,7 +12,7 @@ body {
 a { color: inherit; }
 button, summary { font: inherit; }
 :focus-visible { outline: 2px solid var(--color-text); outline-offset: 4px; }
-::selection { background: var(--color-highlight); color: var(--color-text); }
+::selection { background: var(--color-highlight); color: var(--color-on-highlight); }
 .skipLink {
   position: fixed;
   top: 1rem;
@@ -20,9 +20,16 @@ button, summary { font: inherit; }
   z-index: 20;
   padding: .65rem 1rem;
   background: var(--color-highlight);
+  color: var(--color-on-highlight);
   color: var(--color-text);
   transform: translateY(-200%);
   clip-path: inset(50%);
 }
 .skipLink:focus { transform: none; clip-path: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(body, header, nav, section, article, aside, footer, figure, figcaption, dl, details, dialog, main div, a, button, p, h1, h2, h3) {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  }
+}

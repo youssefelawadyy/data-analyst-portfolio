@@ -14,3 +14,10 @@
   .track { width: 100%; animation: none; }
   .group[aria-hidden="true"] { display: none; }
 }
+
+/* The supplied Tableau wordmark needs a light field for its original navy lettering. */
+:global([data-theme="dark"]) .mark img[src$="/tableau.webp"] {
+  background: var(--color-on-nav);
+  border-radius: .25rem;
+  padding: .35rem;
+}

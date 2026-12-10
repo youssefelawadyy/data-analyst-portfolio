@@ -19,7 +19,7 @@
 .actions { display: flex; flex-wrap: wrap; gap: .65rem; }
 .actions a { min-height: 44px; display: inline-flex; align-items: center; gap: .45rem; padding-inline: .8rem; border: 1px solid var(--color-text); border-radius: var(--radius-pill); text-decoration: none; font-size: .83rem; font-weight: 650; }
 .actions a:first-child { color: var(--color-background); background: var(--color-text); }
-.actions a:hover { color: var(--color-text); background: var(--color-highlight); }
+.actions a:hover { color: var(--color-on-highlight); background: var(--color-highlight); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .actions a { transition: background-color 150ms ease, color 150ms ease; }
   .story h3 { transition: color 150ms ease; }
@@ -29,7 +29,7 @@
 .evidence dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .evidence dl > div:last-child { grid-column: 1 / -1; border-top: 1px solid var(--color-rule); padding-top: .75rem; }
 .evidence dl > div:last-child dd { font-size: clamp(1.3rem, 2.5vw, 2rem); }
-.story:first-child .evidence { margin: 0; background: color-mix(in srgb, var(--color-highlight) 44%, var(--color-background)); display: grid; align-content: center; container-type: inline-size; }
+.story:first-child .evidence { margin: 0; background: color-mix(in srgb, var(--color-highlight) calc(var(--highlight-wash) + 1%), var(--color-background)); display: grid; align-content: center; container-type: inline-size; }
 .story:first-child .evidence dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.4rem); }
 .story:first-child .evidence dd { font-size: clamp(1.8rem, 13.5cqi, 5.2rem); }
 .story:first-child .evidence dl > div:last-child dd { font-size: clamp(1.6rem, 3vw, 2.6rem); }

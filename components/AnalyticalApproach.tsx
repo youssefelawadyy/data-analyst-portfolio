@@ -30,7 +30,7 @@ export function AnalyticalApproach() {
               {poster.map((dots, index) => (
                 <svg key={analyticalStages[index].phase} viewBox="0 0 40 40" focusable="false">
                   {index === 3 && <circle cx="28" cy="17" r="8" fill="var(--color-highlight)" />}
-                  {dots.map(([x, y], dot) => <circle key={dot} cx={x} cy={y} r="1.65" fill={index === 3 && x > 23 ? "var(--color-accent)" : "var(--color-muted)"} />)}
+                  {dots.map(([x, y], dot) => <circle key={dot} cx={x} cy={y} r="1.65" fill={index === 3 && x > 23 ? "var(--color-insight-mark)" : "var(--color-muted)"} />)}
                 </svg>
               ))}
             </div>

@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, LineBasicMaterial, LineLoop, OrthographicCamera, Points, Scene, ShaderMaterial } from "three";
+import { BufferAttribute, BufferGeometry, Color, LineBasicMaterial, LineLoop, OrthographicCamera, Points, Scene, ShaderMaterial } from "three";
 import type { Experience } from "./renderer";
 
 type Point = { x: number; y: number; emphasis: number };
@@ -46,7 +46,7 @@ export function createApproachScene(compact: boolean): Experience {
   geometry.setAttribute("position", position);
   geometry.setAttribute("strength", strength);
   const material = new ShaderMaterial({
-    uniforms: { ratio: { value: 1 }, aspect: { value: 1 } },
+    uniforms: { ratio: { value: 1 }, aspect: { value: 1 }, ink: { value: new Color() }, teal: { value: new Color() } },
     transparent: true,
     depthWrite: false,
     vertexShader: `
@@ -62,11 +62,11 @@ export function createApproachScene(compact: boolean): Experience {
       }
     `,
     fragmentShader: `
+      uniform vec3 ink;
+      uniform vec3 teal;
       varying float value;
       void main() {
         float shape = 1. - smoothstep(.28, .5, length(gl_PointCoord - .5));
-        vec3 ink = vec3(.09, .09, .09);
-        vec3 teal = vec3(.051, .58, .533);
         gl_FragColor = vec4(mix(ink, teal, smoothstep(.55, .93, value)), shape * (.18 + .76 * value));
       }
     `,
@@ -86,7 +86,7 @@ export function createApproachScene(compact: boolean): Experience {
     ringPositions[i * 3 + 1] = .26 + Math.sin(angle) * .28;
   }
   ringGeometry.setAttribute("position", new BufferAttribute(ringPositions, 3));
-  const ringMaterial = new LineBasicMaterial({ color: "#0d9488", transparent: true, depthWrite: false });
+  const ringMaterial = new LineBasicMaterial({ transparent: true, depthWrite: false });
   const ring = new LineLoop(ringGeometry, ringMaterial);
   ring.visible = false;
   scene.add(ring);
@@ -95,6 +95,11 @@ export function createApproachScene(compact: boolean): Experience {
   return {
     scene,
     camera,
+    setPalette({ ink, teal, line }) {
+      material.uniforms.ink.value.copy(ink);
+      material.uniforms.teal.value.copy(teal);
+      ringMaterial.color.copy(line);
+    },
     update(_, __, ___, ratio, progress, delta, aspect) {
       current ??= progress;
       current += (progress - current) * (1 - Math.exp(-Math.max(delta, 1 / 60) * 12));

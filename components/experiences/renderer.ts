@@ -1,6 +1,28 @@
-import { Camera, Scene, WebGLRenderer } from "three";
+import { Camera, Color, Scene, WebGLRenderer } from "three";
+
+type ScenePalette = {
+  ink: Color;
+  teal: Color;
+  heroGold: Color;
+  transitionGold: Color;
+  line: Color;
+};
+
+function readPalette(): ScenePalette {
+  const style = getComputedStyle(document.documentElement);
+  const color = (token: string) => new Color(style.getPropertyValue(token).trim());
+  const line = color("--color-accent");
+  return {
+    ink: color("--color-text").convertLinearToSRGB(),
+    teal: line.clone().convertLinearToSRGB(),
+    heroGold: color("--scene-hero-gold").convertLinearToSRGB(),
+    transitionGold: color("--scene-transition-gold").convertLinearToSRGB(),
+    line,
+  };
+}
 
 export type Experience = {
+  setPalette: (palette: ScenePalette) => void;
   scene: Scene;
   camera: Camera;
   update: (seconds: number, pointerX: number, pointerY: number, ratio: number, progress: number, delta: number, aspect: number) => boolean | void;
@@ -34,6 +56,7 @@ export function mountRenderer(slots: RendererSlot[]) {
   let frame = 0, lastFrame = 0, seconds = 0;
   let pointerX = -100, pointerY = -100;
   let dimensions = "";
+  let palette = readPalette();
 
   function cancel() {
     cancelAnimationFrame(frame);
@@ -81,6 +104,7 @@ export function mountRenderer(slots: RendererSlot[]) {
     const create = factories.get(slot);
     if (create) {
       const scene = create(compact.matches);
+      scene.setPalette(palette);
       scenes.set(slot, scene);
       return scene;
     }
@@ -183,6 +207,12 @@ export function mountRenderer(slots: RendererSlot[]) {
     });
     sync();
   });
+  const themeObserver = new MutationObserver(() => {
+    palette = readPalette();
+    scenes.forEach((scene) => scene.setPalette(palette));
+    sync();
+  });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   const resize = new ResizeObserver(sync);
   slots.forEach(({ element }) => { observer.observe(element); resize.observe(element); });
   document.addEventListener("visibilitychange", sync);
@@ -199,6 +229,7 @@ export function mountRenderer(slots: RendererSlot[]) {
       stopped = true;
       observer.disconnect();
       resize.disconnect();
+      themeObserver.disconnect();
       document.removeEventListener("visibilitychange", sync);
       document.documentElement.removeEventListener("pointerleave", clearPointer);
       removeEventListener("pointermove", onPointer);

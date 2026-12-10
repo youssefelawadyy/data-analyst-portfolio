@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --color-background: #f5f3eb;
   --color-text: #171717;
   --color-surface: #e5e2d9;
@@ -6,10 +7,41 @@
   --color-highlight: #f2e68a;
   --color-muted: #4e5047;
   --color-rule: #c9c5b7;
+  --color-on-highlight: #171717;
+  --color-insight-mark: var(--color-accent);
+  --color-nav: #171717;
+  --color-on-nav: #f5f3eb;
+  --color-footer: #171717;
+  --color-on-footer: #f5f3eb;
+  --color-footer-muted: #e5e2d9;
+  --color-control-rule: var(--color-rule);
+  --scene-hero-gold: #ad8f36;
+  --scene-transition-gold: #a68f38;
+  --highlight-wash: 43%;
+  --portrait-halo: 54%;
   --font-display: "Space Grotesk Variable", "Arial Narrow", sans-serif;
   --font-body: "Inter Variable", Arial, sans-serif;
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
   --page-width: 100rem;
   --radius-pill: 100vmax;
   --space-section: clamp(3rem, 8vw, 7rem);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #121212;
+  --color-surface: #242424;
+  --color-text: #f5f3eb;
+  --color-muted: #b8b8b0;
+  --color-accent: #2dd4bf;
+  --color-rule: #383838;
+  --color-nav: #242424;
+  --color-footer: #242424;
+  --color-footer-muted: #b8b8b0;
+  --color-control-rule: #75756d;
+  --color-insight-mark: var(--color-on-highlight);
+  --scene-hero-gold: var(--color-highlight);
+  --scene-transition-gold: var(--color-highlight);
+  --highlight-wash: 8%;
+  --portrait-halo: 24%;
 }
