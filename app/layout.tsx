@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
+import { siteDescription, siteTitle, siteUrl } from "../content/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Youssef Ahmed — Data Analyst",
-  description:
-    "Youssef Ahmed’s data analytics portfolio. Explore educational case studies in financial performance, customer onboarding, and business intelligence.",
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: siteTitle,
+    title: siteTitle,
+    description: siteDescription,
+    url: "/",
+    images: [{ url: "/approved/hero-portrait-900.webp", width: 900, height: 1125, alt: "Youssef Ahmed" }],
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

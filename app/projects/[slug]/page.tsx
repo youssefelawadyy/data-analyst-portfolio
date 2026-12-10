@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CaseStudy } from "../../../components/CaseStudy";
 import { SiteNavigation } from "../../../components/SiteNavigation";
 import { projects } from "../../../content/projects";
+import { siteTitle } from "../../../content/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,7 +22,22 @@ async function findProject(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await findProject(params);
-  return { title: `${project.title} | Youssef Ahmed`, description: project.summary };
+  const title = `${project.title} | Youssef Ahmed`;
+  const path = `/projects/${project.slug}`;
+  const image = project.dashboardImage;
+  return {
+    title,
+    description: project.summary,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      siteName: siteTitle,
+      title,
+      description: project.summary,
+      url: path,
+      images: image ? [{ url: image.src, alt: image.alt, width: image.width, height: image.height }] : [],
+    },
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {
