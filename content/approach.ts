@@ -1,0 +1,7 @@
+export const analyticalStages = [
+  { title: "Ask the Right Questions", phase: "Raw Data", description: "Understand the business problem before choosing the tool.", project: "DRINKO", slug: "drinko-financial-sales-dashboard", example: "Investigate where commercial performance changed." },
+  { title: "Explore & Validate", phase: "Exploration", description: "Understand the data, investigate its quality, and challenge assumptions.", project: "Customer Onboarding", slug: "customer-onboarding-segmentation-tableau", example: "Check missing values and define the appropriate denominator." },
+  { title: "Discover Patterns", phase: "Patterns", description: "Investigate relationships, trends, segments, and meaningful differences.", project: "Global Sales", slug: "global-sales-performance-power-bi", example: "Identify geographic concentration in unit demand." },
+  { title: "Communicate Insights", phase: "Insights", description: "Transform analytical findings into clear and meaningful information.", project: "Customer Onboarding", slug: "customer-onboarding-segmentation-tableau", example: "Compare paid and free completion rates while preserving the correct interpretation." },
+  { title: "Support Decisions", phase: "Decisions", description: "Connect analytical evidence to actionable business recommendations.", project: "DRINKO", slug: "drinko-financial-sales-dashboard", example: "Evaluate channel exposure and pack allocation alongside profitability." },
+] as const;

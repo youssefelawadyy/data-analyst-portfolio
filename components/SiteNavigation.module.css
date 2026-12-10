@@ -1,0 +1,33 @@
+.header {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
+  padding: clamp(1rem, 2.1vw, 2rem) .75rem 0;
+}
+.pill {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  max-width: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: var(--color-background);
+}
+.pill a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: clamp(.55rem, 1.4vw, 1.15rem);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  font-size: clamp(.71rem, 1.4vw, .84rem);
+  font-weight: 550;
+}
+.pill a:hover { background: var(--color-surface); color: var(--color-text); }
+.pill a:focus-visible { outline-color: var(--color-highlight); outline-offset: -3px; }
+@media (max-width: 389px) {
+  .pill { gap: 4px; }
+}

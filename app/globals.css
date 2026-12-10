@@ -1,0 +1,28 @@
+@import "../styles/tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-background);
+  font: 400 1rem/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button, summary { font: inherit; }
+:focus-visible { outline: 2px solid var(--color-text); outline-offset: 4px; }
+::selection { background: var(--color-highlight); color: var(--color-text); }
+.skipLink {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 20;
+  padding: .65rem 1rem;
+  background: var(--color-highlight);
+  color: var(--color-text);
+  transform: translateY(-200%);
+  clip-path: inset(50%);
+}
+.skipLink:focus { transform: none; clip-path: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

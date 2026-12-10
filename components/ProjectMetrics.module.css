@@ -1,0 +1,4 @@
+.metrics { margin: 0; display: grid; gap: 1rem; }
+.item { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .35rem; }
+.item dd { margin: 0; font: 700 clamp(2rem, 4vw, 4rem)/.92 var(--font-display); letter-spacing: -.07em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.item dt { color: var(--color-muted); font-size: .8rem; line-height: 1.35; }

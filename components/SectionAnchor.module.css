@@ -1,0 +1,14 @@
+.section {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: clamp(1.35rem, 4vw, 3.25rem) var(--gutter);
+  scroll-margin-top: 1rem;
+  border-top: 1px solid var(--color-rule);
+}
+.section h2 {
+  margin: 0;
+  font: 600 clamp(1.5rem, 3.2vw, 3rem)/1.05 var(--font-display);
+  letter-spacing: -.045em;
+}
+.section ul { margin: 1.15rem 0 0; padding-inline-start: 1.2rem; }
+.section a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .2em; }

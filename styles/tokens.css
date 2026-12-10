@@ -1,0 +1,15 @@
+:root {
+  --color-background: #f5f3eb;
+  --color-text: #171717;
+  --color-surface: #e5e2d9;
+  --color-accent: #0d9488;
+  --color-highlight: #f2e68a;
+  --color-muted: #4e5047;
+  --color-rule: #c9c5b7;
+  --font-display: "Space Grotesk Variable", "Arial Narrow", sans-serif;
+  --font-body: "Inter Variable", Arial, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --page-width: 100rem;
+  --radius-pill: 100vmax;
+  --space-section: clamp(3rem, 8vw, 7rem);
+}
