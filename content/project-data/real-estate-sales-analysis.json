@@ -1,0 +1,54 @@
+{
+  "slug": "real-estate-sales-analysis",
+  "title": "Real Estate Sales Analysis",
+  "github": "https://github.com/youssefelawadyy/Real-Estate-Data-Analysis",
+  "tool": "Python / Jupyter",
+  "category": "Real estate and buyer analytics",
+  "summary": "Joined two historical datasets to compare Sold rows by building and year, examine recorded prices, and profile distinct buyers with explicit limits on what the records can establish.",
+  "order": 50,
+  "problem": "A real estate team needs a consistent historical view of recorded sales activity, pricing and buyer characteristics before deciding what to investigate in its property mix, pricing and marketing.",
+  "questions": [
+    "Which buildings and years account for the most records marked Sold?",
+    "How is property area associated with recorded sold price?",
+    "Which buyer segments and acquisition sources are most represented, and what can the satisfaction responses tell the team?"
+  ],
+  "skills": ["Pandas data preparation", "Validated joins", "Exploratory data analysis", "Matplotlib visualization", "Reconciliation"],
+  "metrics": [
+    ["267", "Historical property-related records"],
+    ["195", "Rows marked Sold"],
+    ["162", "Distinct buyers linked to Sold rows"]
+  ],
+  "dataset": "The notebook uses two historical CSV inputs with 267 property-related rows and 162 customer rows. A validated many-to-one left join on customer ID retains all property-related rows, including 72 without matched customer records. Recorded sale dates span March 2004 to May 2010.",
+  "source": "Source: the repository’s final Jupyter notebook, saved validation output, case-study report and README.",
+  "validation": "Standardized fields and text, parsed dates and prices, and kept unknown statuses missing. Notebook assertions reconcile 195 Sold rows by building, year and other groupings, confirm 162 distinct buyers are linked to those rows, and reconcile monthly recorded price sums against the overall sold-row price sum. Repeated property ID labels were explicitly retained and flagged.",
+  "methodology": "Pandas and NumPy handle profiling, integration and checks. Building and period analysis uses Sold rows. Buyer-level summaries deduplicate customers; the age analysis uses 155 individual buyers. The notebook uses Matplotlib for nine visualizations and Pearson correlation to describe linear relationships.",
+  "insights": [
+    "Building 2 led with 54 Sold rows and a recorded price sum of 15.06 million in unconfirmed currency units.",
+    "2007 had the highest observed annual count at 102 Sold rows. Across all 195 Sold rows, recorded prices sum to 52.54 million in unconfirmed currency units.",
+    "Property area had a strong positive correlation with recorded sold price (r = 0.941). Buyer age had a weak negative correlation in the individual Sold-row analysis (r = −0.176).",
+    "The largest observed individual-buyer age segment was over 36 through 42 (32 of 155). The website was the largest recorded acquisition source by distinct buyers (93)."
+  ],
+  "recommendations": [
+    "Review Building 2’s property mix and positioning against comparable buildings before revising pricing.",
+    "Confirm area units and test area-based pricing alongside property type and other attributes.",
+    "Collect lead counts, acquisition costs and conversion outcomes before assessing website efficiency. Review satisfaction patterns with sample sizes in view."
+  ],
+  "limitations": "Property-related rows, Sold rows and distinct buyers describe different units of analysis. Twenty-seven property ID labels repeat, so Sold rows are not verified transactions or unique physical units. Unknown statuses are not confirmed available inventory. Recorded price sums are descriptive proxies, not recognized revenue or profit; currency and area units require confirmation. Country and state describe customers rather than properties. Historical reporting completeness and current demand cannot be inferred.",
+  "contribution": "Built the reproducible Python notebook covering profiling, cleaning, join validation, descriptive analysis, charting and programmatic reconciliation.",
+  "figure": {
+    "title": "Recorded Sold rows by year",
+    "scope": "Observed years in the final notebook, covering all 195 Sold rows",
+    "max": 102,
+    "rows": [
+      { "label": "2004", "value": 16, "display": "16" },
+      { "label": "2005", "value": 27, "display": "27" },
+      { "label": "2006", "value": 40, "display": "40" },
+      { "label": "2007", "value": 102, "display": "102" },
+      { "label": "2008", "value": 9, "display": "9" },
+      { "label": "2010", "value": 1, "display": "1" }
+    ]
+  },
+  "resources": [
+    { "label": "Read the published PDF case study", "href": "https://github.com/youssefelawadyy/Real-Estate-Data-Analysis/blob/main/Real_Estate_Final_Case_Study.pdf" }
+  ]
+}

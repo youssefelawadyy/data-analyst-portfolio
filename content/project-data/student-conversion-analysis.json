@@ -1,0 +1,50 @@
+{
+  "slug": "student-conversion-analysis",
+  "title": "Student Conversion Analysis",
+  "github": "https://github.com/youssefelawadyy/Student-Conversion-Analysis",
+  "tool": "SQL / MySQL",
+  "category": "Education and subscription analytics",
+  "summary": "Reconstructed the journey from registration to first watch and first recorded purchase. The eligible first-watch cohort shows where the platform could investigate onboarding friction and when to test follow-up.",
+  "order": 40,
+  "problem": "An online learning platform needs to know whether learners who start watching go on to make a recorded purchase and how long the journey takes. Registration and watch counts alone cannot answer either question.",
+  "questions": [
+    "What share of eligible first-watch students had a recorded first purchase?",
+    "How much time elapsed between registration and first watch?",
+    "How soon after first watch did recorded purchasers buy, and what does the delay distribution suggest testing?"
+  ],
+  "skills": ["Relational data modeling", "CTEs and joins", "Cohort definition", "KPI validation"],
+  "metrics": [
+    ["20,255", "Eligible first-watch students"],
+    ["11.29%", "Recorded purchase conversion in the eligible cohort"],
+    ["1 day", "Median first-watch-to-purchase delay among recorded purchasers"]
+  ],
+  "dataset": "The MySQL sources are registration, engagement and purchase tables. The six-field export has one row per eligible student. Registrations and first watches span December 2021 to October 2022, and observed first purchases extend to August 2023.",
+  "source": "Source: the repository’s SQL script, case study and validation of the supplied 365 Data Science export.",
+  "validation": "The published export review found 20,255 unique student IDs with no duplicate rows or missing registration and first-watch dates. Both intervals reconciled to the recorded dates with no negative durations. All 17,969 missing purchase dates had missing purchase intervals.",
+  "methodology": "CTEs aggregate repeated watch and purchase events to the earliest date per student. An inner join retains learners with a first watch, and a left join retains learners without a purchase. The view excludes students whose first recorded purchase precedes first watch. DATEDIFF measures calendar-day intervals, and purchase-delay averages use rows with a recorded purchase.",
+  "insights": [
+    "2,286 of 20,255 eligible students had a recorded purchase. The remaining 17,969 had no recorded purchase in the export.",
+    "85.02% of eligible students first watched on their registration date. Average activation was 3.42 calendar days.",
+    "76.55% of recorded purchasers purchased within seven calendar days of first watch, including day zero. The 26.25-day mean and one-day median show a long delay tail."
+  ],
+  "recommendations": [
+    "Instrument first-watch, plan discovery and checkout events to locate post-engagement friction.",
+    "Test relevant first-week follow-up and track incremental conversion using a common observation window.",
+    "Segment same-day, short-delay and long-delay purchasers before judging performance from the mean."
+  ],
+  "limitations": "The denominator represents the eligible first-watch cohort, not all registrants. An alternative CASE query retains pre-watch purchasers in its denominator, so its KPIs should be reported separately. The export did not verify payment status, refunds, revenue or a uniform follow-up cutoff. An earlier pre-watch purchase can hide a later purchase under the first-purchase rule. The raw MySQL tables were unavailable for independent execution.",
+  "contribution": "Created a reusable student-level view and KPI queries in MySQL. The published case study distinguishes the original SQL KPIs from additional export-derived timing statistics.",
+  "figure": {
+    "title": "Recorded purchase status",
+    "scope": "20,255 eligible students in the exported first-watch view",
+    "max": 20255,
+    "rows": [
+      { "label": "Recorded purchase", "value": 2286, "display": "2,286 · 11.29%" },
+      { "label": "No recorded purchase", "value": 17969, "display": "17,969 · 88.71%" }
+    ]
+  },
+  "resources": [
+    { "label": "Read the source case study", "href": "https://github.com/youssefelawadyy/Student-Conversion-Analysis/blob/main/CASE_STUDY.md" },
+    { "label": "View the MySQL analysis script", "href": "https://github.com/youssefelawadyy/Student-Conversion-Analysis/blob/main/sql/student_conversion_analysis.sql" }
+  ]
+}

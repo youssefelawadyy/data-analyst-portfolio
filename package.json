@@ -6,6 +6,7 @@
     "node": "^22.0.0 || ^24.0.0"
   },
   "scripts": {
+    "add-project": "node scripts/add-project.mjs",
     "dev": "next dev",
     "build": "next build",
     "typecheck": "tsc --noEmit"

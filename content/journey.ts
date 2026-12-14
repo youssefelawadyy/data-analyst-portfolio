@@ -8,7 +8,7 @@ export type JourneyMilestone = {
 };
 
 export const journey: readonly JourneyMilestone[] = [
-  { kind: "Independent projects", organization: "Analytics portfolio", title: "Applied analytics case studies", period: "2026", description: "Explored commercial performance, customer onboarding, and geographic sales demand across three educational portfolio projects.", href: "#projects" },
+  { kind: "Independent projects", organization: "Analytics portfolio", title: "Applied analytics case studies", period: "2026", description: "Explored commercial performance, customer onboarding, geographic sales demand, student conversion, and real estate sales through educational portfolio projects.", href: "#projects" },
   { kind: "Professional training", organization: "365 Data Science", title: "Data Analyst and Power BI Developer career tracks", period: "December 2026", description: "Studied analysis, visualization, Power Query, and data modeling. Applied those topics through hands-on reporting and portfolio work.", href: "#certifications" },
   { kind: "Professional training", organization: "Digital Egypt Pioneers Initiative (DEPI)", title: "SAP & ERP Consultant Trainee", period: "July–December 2026", description: "Studied enterprise systems and financial workflows, including general ledger, accounts payable, and accounts receivable in SAP FI." },
   { kind: "Academic education", organization: "Cairo University", title: "B.Sc. in Business, Financial Accounting major", period: "2021–2025", description: "Built a foundation in financial accounting and in understanding how businesses record and interpret performance." },

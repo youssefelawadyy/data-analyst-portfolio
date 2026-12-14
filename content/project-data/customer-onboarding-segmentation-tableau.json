@@ -1,0 +1,78 @@
+{
+  "slug": "customer-onboarding-segmentation-tableau",
+  "title": "Customer Segmentation & Onboarding Analysis",
+  "tool": "Tableau",
+  "category": "Customer analytics",
+  "summary": "An onboarding analysis that measures completion across registration cohorts and identifies where an e-learning team could investigate friction.",
+  "problem": "The team needs to identify weaker cohorts and understand which survey responses can inform decisions about onboarding and acquisition.",
+  "questions": [
+    "What share of registered learners completed onboarding?",
+    "How does completion vary between paid and free learners?",
+    "Which questions can the available geography and discovery responses answer?"
+  ],
+  "skills": [
+    "Customer analytics",
+    "Segmentation",
+    "Cohort analysis",
+    "Data visualization"
+  ],
+  "metrics": [
+    [
+      "1,713",
+      "Registrations"
+    ],
+    [
+      "75.19%",
+      "Onboarding completion"
+    ],
+    [
+      "20.85 pp",
+      "Paid vs. free completion gap"
+    ]
+  ],
+  "dataset": "The supplied training extract contains 1,713 unique registered learners across 10 fields, with registrations from January to June 2023. Payment status and completed surveys support cohort comparison. Survey response coverage varies by field.",
+  "validation": "The Codex-assisted review independently checked the source counts. The supplied legend describes a larger dataset. Calculations use the actual extract, interpret literal NULL markers as missing where appropriate, and keep non-completers in the baseline denominator.",
+  "methodology": "Count each registration once and divide completers by registrations within the same group. Use separate valid-response denominators for survey distributions. Keep geography response share distinct from completion rate.",
+  "dashboardImage": {
+    "src": "/approved/projects/customer-onboarding-segmentation-tableau.webp",
+    "width": 1601,
+    "height": 971,
+    "alt": "Tableau dashboard with 1,713 registrations, monthly survey completion rates and country breakdown of completed surveys.",
+    "caption": "Baseline of 1,713 registrations, including 1,288 completed surveys. The original capture includes a blue axis selection and partially clipped recommendations."
+  },
+  "dashboard": "The Tableau workbook includes a Students Onboarding dashboard and six analytical worksheets covering completion, registration cohorts, discovery, geographic response share, and learning interests.",
+  "insights": [
+    "1,288 of 1,713 learners completed onboarding, giving a 75.19% overall rate.",
+    "Completion was 77.55% for paid learners and 56.70% for free learners. The observed difference does not establish that paying causes completion.",
+    "The U.S. and India accounted for 47.75% of completed surveys. Geographic data is missing for 410 non-completers."
+  ],
+  "recommendations": [
+    "Investigate friction among free learners and weaker registration cohorts.",
+    "Define eligibility and completion before testing a targeted change.",
+    "Validate acquisition signals before using self-reported channels to allocate spend."
+  ],
+  "limitations": "The results are observational. Missing geography and self-reported discovery limit market and channel conclusions. Filter-sensitive views need clearly labeled denominators.",
+  "source": "Course-provided e-learning dataset and accompanying field legend.",
+  "contribution": "Youssef presented the Tableau dashboard and analysis as a portfolio project. Component-level attribution for starter material is unavailable. The subsequent Codex-assisted review checked source counts and saved workbook structure.",
+  "figure": {
+    "title": "Onboarding completion by payment status",
+    "scope": "January–June 2023 registrations · denominators calculated within each group",
+    "rows": [
+      {
+        "label": "Paid learners",
+        "value": 77.55,
+        "display": "77.55%"
+      },
+      {
+        "label": "Free learners",
+        "value": 56.7,
+        "display": "56.70%"
+      }
+    ],
+    "max": 100
+  },
+  "github": "https://github.com/youssefelawadyy/customer-onboarding-segmentation-tableau",
+  "order": 20,
+  "featured": false,
+  "summaryNote": "Educational portfolio project. The owner manually tested the report. Subsequent validation is identified below."
+}

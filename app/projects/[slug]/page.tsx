@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await findProject(params);
   const title = `${project.title} | Youssef Ahmed`;
   const path = `/projects/${project.slug}`;
-  const image = project.dashboardImage;
+  const image = project.coverImage ?? project.dashboardImage ?? project.gallery?.[0];
   return {
     title,
     description: project.summary,
@@ -35,7 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description: project.summary,
       url: path,
-      images: image ? [{ url: image.src, alt: image.alt, width: image.width, height: image.height }] : [],
+      images: image
+        ? [{ url: image.src, alt: image.alt, width: image.width, height: image.height }]
+        : [{ url: "/approved/hero-portrait-900.webp", width: 900, height: 1125, alt: "Youssef Ahmed" }],
     },
   };
 }

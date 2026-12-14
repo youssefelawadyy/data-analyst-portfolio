@@ -1,0 +1,78 @@
+{
+  "slug": "drinko-financial-sales-dashboard",
+  "title": "DRINKO — Financial & Sales Performance",
+  "tool": "Excel / WPS Spreadsheets",
+  "category": "Commercial performance",
+  "summary": "A financial reporting case study that compares recorded net sales and investigates where demand is concentrated by pack size and channel.",
+  "problem": "Commercial and finance managers need to see where sales and profitability changed before deciding whether to adjust inventory or channel allocation.",
+  "questions": [
+    "How did recorded net sales change between comparable full years?",
+    "Where was volume concentrated for the selected brand and reporting window?",
+    "How should discount and distribution KPIs be interpreted?"
+  ],
+  "skills": [
+    "Financial analysis",
+    "Data validation",
+    "KPI reporting",
+    "Commercial performance analysis"
+  ],
+  "metrics": [
+    [
+      "88,452",
+      "Commercial records"
+    ],
+    [
+      "−5.08%",
+      "Recorded net sales change, 2020 vs. 2019"
+    ],
+    [
+      "16",
+      "Brands in the extract"
+    ]
+  ],
+  "dataset": "The 365 Data Science training extract spans January 2019 to December 2020. Each row represents monthly product/client commercial activity. The 15 source fields include recorded net sales, signed discounts and costs, and volume. Currency and volume units are undocumented.",
+  "validation": "A subsequent Codex-assisted audit counted 85,944 rows where the absolute difference between gross sales plus signed discounts and recorded net sales exceeded 0.000001 source monetary units. It retained recorded net sales for comparison. The test identifies a reconciliation gap under that formula and cannot establish its cause.",
+  "methodology": "Aggregate recorded net sales by calendar year for the headline comparison. In the workbook, date helpers, a PivotTable, and GETPIVOTDATA drive brand-filtered financial metrics and volume splits. YTD and LTM exclude the selected reference month.",
+  "dashboardImage": {
+    "src": "/approved/projects/drinko-financial-sales-dashboard.webp",
+    "width": 831,
+    "height": 685,
+    "alt": "Pit Bull dashboard with monthly net sales and gross margin, plus volume by pack size and client type.",
+    "caption": "Pit Bull · LTM with December 2020 as the reference month. December 2019–November 2020. Average discount −2.98% and average distribution cost −2.46%."
+  },
+  "dashboard": "The workbook combines a monthly sales and gross-margin trend, two volume breakdowns, and monthly-average discount and distribution cost cards. The saved Pit Bull LTM view uses December 2020 as its reference and includes December 2019 through November 2020.",
+  "insights": [
+    "Recorded net sales fell from 51.95M to 49.31M in source monetary units across all brands and full years.",
+    "In the saved Pit Bull view, supermarkets accounted for 55.48% of volume and 500 mL was the leading pack size at 35.82%.",
+    "Gross margin for that selected period was 45.40%, calculated from period totals. The dashboard displays a monthly margin trend."
+  ],
+  "recommendations": [
+    "Decompose the decline by brand, size, and channel.",
+    "Reconcile gross-to-net deductions with Finance and validate ratio weighting.",
+    "Evaluate pack allocation and supermarket exposure alongside profitability and cost to serve."
+  ],
+  "limitations": "The cost cards average 12 slots. Incomplete windows and fallback zeros can affect interpretation. The gross-to-net discrepancy does not identify the underlying deductions.",
+  "source": "Training dataset supplied by 365 Data Science.",
+  "contribution": "Youssef implemented the PivotTable, Excel formulas, slicers, and interactive controls in WPS Spreadsheets. The subsequent Codex-assisted audit independently checked the source and saved figures.",
+  "figure": {
+    "title": "Recorded net sales by calendar year",
+    "scope": "All brands · complete calendar years · millions in source monetary units",
+    "rows": [
+      {
+        "label": "2019",
+        "value": 51.95,
+        "display": "51.95M"
+      },
+      {
+        "label": "2020",
+        "value": 49.31,
+        "display": "49.31M"
+      }
+    ],
+    "max": 60
+  },
+  "github": "https://github.com/youssefelawadyy/drinko-financial-sales-dashboard",
+  "order": 10,
+  "featured": true,
+  "summaryNote": "Educational portfolio project. The owner manually tested the report. Subsequent validation is identified below."
+}

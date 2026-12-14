@@ -1,0 +1,78 @@
+{
+  "slug": "global-sales-performance-power-bi",
+  "title": "Global Sales Performance & Business Intelligence",
+  "tool": "Power BI",
+  "category": "Business intelligence",
+  "summary": "A sales reporting case study that distinguishes orders from line items and compares unit demand across markets.",
+  "problem": "Sales managers need a consistent way to compare geographic demand and activity without confusing transaction grain, extract coverage, or currency treatment.",
+  "questions": [
+    "Which markets account for the largest share of unit demand?",
+    "How many distinct orders do the line records represent?",
+    "What coverage and currency checks are needed before comparing financial performance?"
+  ],
+  "skills": [
+    "Business intelligence",
+    "Data modeling",
+    "Geographic analysis",
+    "Sales reporting"
+  ],
+  "metrics": [
+    [
+      "60,398",
+      "Order lines"
+    ],
+    [
+      "27,659",
+      "Distinct orders"
+    ],
+    [
+      "57.4%",
+      "Unit demand in the U.S. and Australia"
+    ]
+  ],
+  "dataset": "The supplied bicycle sales training extract includes an order-line fact table and product, customer, territory, and currency dimensions. The documented data spans six countries and December 2010 through January 2014.",
+  "validation": "The Codex-assisted audit reproduced source aggregates and reviewed the original Power Query metadata and saved layouts. A concentration of 52,801 lines in 2013 calls for a coverage check before comparing activity by year.",
+  "methodology": "Count distinct order identifiers separately from line records. Sum source units at line grain and join territory for market comparisons. Use unit demand for the geographic finding while the common monetary basis remains unverified.",
+  "dashboardImage": {
+    "src": "/approved/projects/global-sales-performance-power-bi.webp",
+    "width": 1370,
+    "height": 777,
+    "alt": "Compact Global Sales Overview with market filters, monthly sales comparison, a world map and country breakdown.",
+    "caption": "Alternate Executive Compact presentation. The displayed monetary KPIs, currency basis, model and refresh have not been verified against the original report. The case-study findings use the original project evidence."
+  },
+  "dashboard": "The documented original Power BI report imports five tables and presents cards, a sales trend, map, country detail, slicers, and bookmarks. The compact report is a separate version with a different embedded model. This case study follows the original report and independently calculated source metrics.",
+  "insights": [
+    "60,398 order lines represent 27,659 distinct orders.",
+    "The United States contributed 21,344 units and Australia contributed 13,345 units, or 57.4% combined.",
+    "Every source line has a quantity of one and zero discount, which limits pricing analysis."
+  ],
+  "recommendations": [
+    "Investigate product mix and basket composition in the two largest unit markets.",
+    "Confirm reporting coverage and the active date relationship before interpreting growth.",
+    "Verify the monetary basis and currency treatment before comparing revenue across markets."
+  ],
+  "limitations": "Unit share does not measure revenue or profit. The data cannot test discount effectiveness. Parity between the original and compact Power BI models is unverified.",
+  "source": "Supplied bicycle sales training extract. The provider is unverified.",
+  "contribution": "Youssef presented the Power BI report as an educational portfolio project. Component-level starter material and authorship are unconfirmed. The subsequent Codex-assisted review checked source totals and saved report metadata.",
+  "figure": {
+    "title": "Unit demand in the two largest markets",
+    "scope": "Units aggregated by sales territory · 60,398 total units across all markets",
+    "rows": [
+      {
+        "label": "United States",
+        "value": 21344,
+        "display": "21,344"
+      },
+      {
+        "label": "Australia",
+        "value": 13345,
+        "display": "13,345"
+      }
+    ],
+    "max": 25000
+  },
+  "github": "https://github.com/youssefelawadyy/global-sales-performance-power-bi",
+  "order": 30,
+  "featured": false,
+  "summaryNote": "Educational portfolio project. The owner manually tested the report. Subsequent validation is identified below."
+}

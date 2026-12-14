@@ -1,0 +1,33 @@
+{
+  "slug": "replace-with-a-unique-slug",
+  "title": "Project title",
+  "github": "https://github.com/username/repository",
+  "category": "Business domain",
+  "tool": "Tools used",
+  "summary": "Describe the business question and what the analysis delivered.",
+  "order": 60,
+  "featured": false,
+  "summaryNote": "Project context and evidence scope.",
+  "problem": "Describe the decision or problem.",
+  "questions": ["What did the analysis need to answer?"],
+  "skills": ["Demonstrated skill"],
+  "metrics": [["Verified value", "Metric denominator or scope"]],
+  "dataset": "Describe the source, grain, coverage and sample.",
+  "source": "Attribute the data and distinguish supplied material from your work.",
+  "validation": "Describe preparation, data-quality checks and reconciliation.",
+  "methodology": "Explain your analytical choices and assumptions.",
+  "visualization": "Explain the scope of any optional cover or gallery images.",
+  "insights": ["Document a verified finding."],
+  "recommendations": ["Propose an action and a way to evaluate it."],
+  "limitations": "Explain what the evidence cannot establish.",
+  "contribution": "Describe the work you performed.",
+  "coverImage": {
+    "src": "/approved/projects/replace-with-a-unique-slug/cover.webp",
+    "alt": "Describe the approved image.",
+    "caption": "State its scope or filter context.",
+    "width": 1200,
+    "height": 800
+  },
+  "gallery": [],
+  "resources": []
+}
